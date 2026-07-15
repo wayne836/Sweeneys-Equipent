@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweeney's Equipment & Diesel Repair</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Replace 'fleet.jpg' with your image file name */
+            background: url('fleet.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Semi-transparent dark overlay to protect text readability while letting the photo shine through */
+        .overlay {
+            background: rgba(0, 0, 0, 0.45);
+            min-height: 100vh;
+            width: 100%;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: rgba(20, 20, 20, 0.85);
+            padding: 20px;
+            border-bottom: 4px solid #d32f2f; /* Heavy-duty red accent */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #d32f2f;
+        }
+
+        .contact-top a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            background: #d32f2f;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .contact-top a:hover {
+            background: #b71c1c;
+        }
+
+        .main-layout {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        .card {
+            background: rgba(15, 15, 15, 0.85);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid #d32f2f;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+            color: #fff;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .tagline {
+            font-style: italic;
+            font-weight: bold;
+            color: #ffc107; /* Warning yellow accent */
+            font-size: 1.3rem;
+            margin-top: 20px;
+        }
+
+        .services-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .services-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .services-list li {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .services-list li::before {
+            content: "✓";
+            color: #d32f2f;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .info-block {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+        }
+
+        .info-block p {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #d32f2f;
+            outline: none;
+        }
+
+        .submit-btn {
+            background: #d32f2f;
+            color: #fff;
+            border: none;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #b71c1c;
+        }
+
+        .badges {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: #333;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 1px solid #555;
+        }
+        
+        .badge.alert {
+            background: #b71c1c;
+            border-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>Sweeney's <span>Equipment & Diesel</span></h1>
+            </div>
+            <div class="contact-top">
+                <a href="tel:7204212319">Call: (720) 421-2319</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-layout">
+        
+        <!-- Left Column: About & Services -->
+        <div class="card">
+            <h2>About Our Shop</h2>
+            <p>Sweeney's Equipment & Diesel Repair is your trusted partner for heavy equipment and diesel truck maintenance. Specializing in semis, trailers, and heavy machinery, our skilled technicians deliver high-quality diagnostics, repairs and fleet services to minimize your downtime and maximize your uptime.</p>
+            <p>Newly relocated in Loveland, conveniently just minutes off I-25.</p>
+            
+            <div class="badges">
+                <span class="badge alert">After Hour Services Available</span>
+                <span class="badge">Local & Family Owned</span>
+            </div>
+
+            <p class="tagline">With over 30 years combined experience, Let's Get It Fixed!</p>
+            
+            <h2 style="margin-top: 30px;">Services Provided</h2>
+            <ul class="services-list">
+                <li>Diagnostics</li>
+                <li>Brakes</li>
+                <li>Bushings</li>
+                <li>A/C Repair</li>
+                <li>Engine Repair</li>
+                <li>Driveline Repair</li>
+                <li>Mobile Service Team</li>
+                <li>& More</li>
+            </ul>
+
+            <div class="info-block">
+                <h2>Location & Contact</h2>
+                <p><strong>Address:</strong> 1026 S Saint Louis Ave, Loveland, CO 80537</p>
+                <p><strong>Phone:</strong> (720) 421-2319</p>
+            </div>
+        </div>
+
+        <!-- Right Column: Booking Page/Form -->
+        <div class="card">
+            <h2>Book an Appointment</h2>
+            <p>Fill out the form below to request service. This form will open your email application to send details directly to our service desk.</p>
+            
+            <!-- Email form points straight to Wayne's email -->
+            <form action="mailto:Wayne@s-e-d-mobile.com" method="post" enctype="text/plain">
+                <div class="form-group">
+                    <label for="name">Your Name / Company:</label>
+                    <input type="text" id="name" name="Name" placeholder="John Doe / Acme Fleet" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="Phone" placeholder="(555) 555-5555" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicle">Vehicle / Equipment Type:</label>
+                    <input type="text" id="vehicle" name="Equipment-Type" placeholder="e.g., Peterbilt Semi, Flatbed Trailer" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service Needed:</label>
+                    <textarea id="service" name="Service-Requested" rows="4" placeholder="Describe the issues or maintenance required (Diagnostics, Brakes, A/C, etc.)..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Booking Request</button>
+            </form>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
